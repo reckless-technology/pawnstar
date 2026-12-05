@@ -140,7 +140,7 @@ PAWNSTAR_DATA="$SHUF_DATA" PAWNSTAR_BPS="$BPS" PAWNSTAR_SBS="$END_SB" PAWNSTAR_O
 
 # [4/4] bullet writes a checkpoint dir per superbatch; the final one holds the quantized net we ship.
 echo "[4/4] exporting net -> $OUT_NET"
-cp "$CKPT/pawnstar-$END_SB/quantised.bin" "$OUT_NET"
+cp "$CKPT/pawnstar-$END_SB/quantized.bin" "$OUT_NET"
 ls -la "$OUT_NET"
 echo "done. Verify with: tools/verify_net.sh $OUT_NET"
 echo "Then load with: setoption name EvalFile value $OUT_NET"

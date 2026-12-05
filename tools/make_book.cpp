@@ -550,7 +550,7 @@ int main(int argc, char **argv)
 
     out << "# Pawnstar's opening book.\n"
         << "#\n"
-        << "# SOURCE AND LICENCE. Every line below was built from the " << kSourceName << ",\n"
+        << "# SOURCE AND LICENSE. Every line below was built from the " << kSourceName << ",\n"
         << "# " << kSourceHomeUrl << ", which is published under the\n"
         << "# " << kSourceLicenseName << " (" << kSourceLicense << ",\n"
         << "# " << kSourceLicenseUrl << "). CC0 places the work in the public\n"

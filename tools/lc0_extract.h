@@ -36,7 +36,7 @@
 /// > database are licensed under the Database Contents License:
 /// > http://opendatacommons.org/licenses/dbcl/1.0/
 ///
-/// **ODbL is a share-alike license on the database, not on what is learnt from it.** A net trained on these
+/// **ODbL is a share-alike license on the database, not on what is learned from it.** A net trained on these
 /// positions is a *Produced Work* under ODbL §1.0, which obliges a notice naming the source and its license
 /// and does not oblige the net to be ODbL. That is the basis on which this source was accepted
 /// (2026-10-27), and it is why every shard's `.meta` carries a ready-made `attribution` line: the notice

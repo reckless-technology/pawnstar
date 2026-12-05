@@ -8,7 +8,7 @@ engines (skill `reckless-nnue`): a net trained here loads in pawnstar, pawnstar-
 trebuchet, and an architecture change here is a change owed to all of them.
 
 Adapted from bullet's `simple` example (examples/simple.rs, https://github.com/jw1912/bullet, at the commit
-pinned by tools/setup_bullet.sh): Copyright (c) 2023 Jamie Whiting, MIT licence. The imports, the QA/QB/SCALE
+pinned by tools/setup_bullet.sh): Copyright (c) 2023 Jamie Whiting, MIT license. The imports, the QA/QB/SCALE
 constants, the save-format list, the loss function, the two-layer SCReLU network and the schedule and
 loader layout follow that example. Its license text is reproduced in THIRD-PARTY-NOTICES.md at the root of
 this repository; this file as a whole is distributed under the repository's GPLv3.
@@ -101,7 +101,7 @@ dropping the padding bullet appends. See nnue/README.md section 2.
 */
 use bullet_lib::{
     game::{inputs::ChessBucketsMirrored, inputs::get_num_buckets, outputs::MaterialCount},
-    nn::optimiser::AdamW,
+    nn::optimizer::AdamW,
     trainer::{
         save::SavedFormat,
         schedule::{TrainingSchedule, TrainingSteps, lr, lr::LrScheduler, wdl},
@@ -441,7 +441,7 @@ fn main() {
 
     let mut trainer = ValueTrainerBuilder::default()
         .dual_perspective()
-        .optimiser(AdamW)
+        .optimizer(AdamW)
         .inputs(ChessBucketsMirrored::new(KING_BUCKETS_HALF))
         .output_buckets(MaterialCount::<OUTPUT_BUCKETS>)
         // Save order and quantization must match the RNNUE1 payload src/nnue.h reads:
@@ -459,10 +459,10 @@ fn main() {
         // part of the shared container - every engine reads int32[output_buckets] - so emitting i16 here
         // would produce a payload two bytes short per head and a net every engine refuses.
         .save_format(&[
-            SavedFormat::id("l0w").round().quantise::<i16>(QA),
-            SavedFormat::id("l0b").round().quantise::<i16>(QA),
-            SavedFormat::id("l1w").round().quantise::<i16>(QB).transpose(),
-            SavedFormat::id("l1b").round().quantise::<i32>(i32::from(QA) * i32::from(QB)),
+            SavedFormat::id("l0w").round().quantize::<i16>(QA),
+            SavedFormat::id("l0b").round().quantize::<i16>(QA),
+            SavedFormat::id("l1w").round().quantize::<i16>(QB).transpose(),
+            SavedFormat::id("l1b").round().quantize::<i32>(i32::from(QA) * i32::from(QB)),
         ])
         .loss_fn(|output, target| output.sigmoid().squared_error(target))
         .build(|builder, stm_inputs, ntm_inputs, output_buckets| {

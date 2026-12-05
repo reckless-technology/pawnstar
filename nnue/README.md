@@ -840,7 +840,7 @@ from the first argument:
    `bullet-utils convert --from text` → `all.data` (bullet `ChessBoard`, 32 bytes/record), then
    `bullet-utils shuffle` → `shuffled.data` (correlated data needs shuffling);
 3. trains, computing `batches_per_superbatch = positions / 16384` so a superbatch ≈ one epoch;
-4. copies `<work_dir>/checkpoints/pawnstar-<end_superbatch>/quantised.bin` → `out_net.bin`, where
+4. copies `<work_dir>/checkpoints/pawnstar-<end_superbatch>/quantized.bin` → `out_net.bin`, where
    `<work_dir>` is the data directory (text mode) or the `.data` file's directory (bulletformat mode).
 
 Trainer hyperparameters ([tools/bullet/pawnstar.rs](../tools/bullet/pawnstar.rs)): `HIDDEN_SIZE=1024`,
@@ -1204,10 +1204,10 @@ rm -f all.data                                                   # reclaim disk
   cargo run --release -p bullet_lib --features cuda --example pawnstar )
 
 # 4b. SPOT-CHECK at the first checkpoint: confirm the net is genuinely 8-bank, 8-head before sinking the
-#     full run. bullet's RAW quantised.bin at this shape is 12,617,792 bytes (6144 FT rows = 768*8, plus
+#     full run. bullet's RAW quantized.bin at this shape is 12,617,792 bytes (6144 FT rows = 768*8, plus
 #     8 heads of 2048 int16 weights and 8 int32 biases, padded to a 64-byte boundary). The RNNUE1 payload
 #     a stamped net carries is 12,617,760 -- the same bytes without the padding; see section 2.
-python3 -c "import os;s=os.path.getsize('checkpoints/pawnstar-10/quantised.bin');print(s, 'ok' if s==12617792 else 'WRONG SHAPE')"
+python3 -c "import os;s=os.path.getsize('checkpoints/pawnstar-10/quantized.bin');print(s, 'ok' if s==12617792 else 'WRONG SHAPE')"
 
 # 5. Continue from superbatch 819 so the THIRD learning-rate drop applies. PAWNSTAR_LR_STEP pins `step`
 #     independently of PAWNSTAR_SBS: raising SBS alone MOVES the schedule rather than extending it (at
@@ -1222,7 +1222,7 @@ python3 -c "import os;s=os.path.getsize('checkpoints/pawnstar-10/quantised.bin')
   cargo run --release -p bullet_lib --features cuda --example pawnstar )
 
 # 6. Stamp the final RAW net into the shipped path (stamp_net embeds this build's arch header, §2).
-RAW=~/pawnstar_nnue/v20/checkpoints-resumed/pawnstar-870/quantised.bin
+RAW=~/pawnstar_nnue/v20/checkpoints-resumed/pawnstar-870/quantized.bin
 ./build/stamp_net "$RAW" /path/to/pawnstar/nnue/pawnstar-v20.bin   # writes a 12,617,824-byte stamped file
                                                                    # (64-byte RNNUE1 header + payload)
 #    Note the stamped values it prints -- record king_bucket_map_crc beside the net in the table above.

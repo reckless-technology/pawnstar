@@ -9,7 +9,7 @@ rounding confirms feature indexing, king bucketing, mirroring, orientation, head
 dequantization all match.
 
 Adapted from bullet (https://github.com/jw1912/bullet, at the commit pinned by tools/setup_bullet.sh):
-Copyright (c) 2023 Jamie Whiting, MIT licence. The SCReLU inference, the Net field layout and the
+Copyright (c) 2023 Jamie Whiting, MIT license. The SCReLU inference, the Net field layout and the
 dequantization order follow bullet's `simple` example (examples/simple.rs); the per-piece feature index, the
 king-bucket offset and the mirror flip are those of bullet's `Chess768` and `ChessBucketsMirrored` input
 types (crates/bullet_lib/src/game/inputs), and the head selection is that of `MaterialCount`

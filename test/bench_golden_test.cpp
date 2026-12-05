@@ -44,7 +44,7 @@ struct GoldenEntry
 
 /// @brief The bench signature with pawnstar-v20.bin at depth 13, single-threaded, in kBenchFens order: the same
 /// table as pawnstar-rs's `GOLDEN` (tests/bench_golden_test.rs). Re-blessed for the v20 net (release 2.0.0),
-/// which changed both the training data and the network shape; the previous table was v12's, totalling
+/// which changed both the training data and the network shape; the previous table was v12's, totaling
 /// 6,601,454.
 inline constexpr std::array<GoldenEntry, 16> kGolden{{
     {"d6d1", 12124},

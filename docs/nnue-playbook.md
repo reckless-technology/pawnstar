@@ -253,7 +253,7 @@ heap-allocated (`std::make_unique<Game>()`) — at 8 buckets the inline `feature
   the source. A 750M run was wasted once because a clipped trainer was edited but never synced — the stale
   unclipped binary trained.
 - **Spot-check a quantization-aware retrain at SB1 before sinking full GPU time.** Set `PAWNSTAR_SAVE_RATE=1`
-  (env, added to the trainer) to checkpoint every superbatch, then inspect the first `quantised.bin` (~5 min):
+  (env, added to the trainer) to checkpoint every superbatch, then inspect the first `quantized.bin` (~5 min):
   e.g. for FT-weight clipping, `max|FT weight|` must be ≤127 (`scale=1`) — read it straight from the raw net
   with numpy (`np.fromfile(...,dtype=np.int16)[:768*1024]`). The *unclipped* run saturates to `max=505`
   almost immediately, so SB1 is already a conclusive discriminator. Abort in minutes if the clipping/quant
