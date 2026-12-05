@@ -12,7 +12,7 @@ metadata:
 The dev/training/testing stack was rebuilt from scratch on a NEW machine (2026-06-23, Linux Mint 22.3,
 32 cores). None of it is version-controlled, so a future fresh checkout must redo this. As-restored state:
 
-- **Memory symlink**: `~/.claude/projects/-home-jonny-work-pawnstar/memory` → `<repo>/.claude/memory`
+- **Memory symlink**: `~/.claude/projects/<encoded repo path>/memory` → `<repo>/.claude/memory`
   (the live dir was a stale empty real dir after migration; recreated per `.claude/README.md`).
 - **fastchess** (the actual SPRT/rate dep — NOT cutechess; nothing in the repo uses cutechess): built from
   source (Disservin/fastchess, alpha 1.8.1), installed at `~/.local/bin/fastchess`. `~/.local/bin` was
@@ -27,7 +27,7 @@ The dev/training/testing stack was rebuilt from scratch on a NEW machine (2026-0
   gotcha no longer applies. The pinned (CUDA-12-era) bullet NVRTC kernels compile + run fine on CUDA 13.2 /
   sm_89. **Smoke-tested end-to-end**: trains at **~2.4M pos/sec (~7× the old 1050 Ti's ~345K)**, writes a
   `quantised.bin` of exactly 6,297,664 B = the correct v11 arch (1024 + 4 file-pair buckets).
-- **clang-format**: pip pkg `clang-format==22.1.8` in venv `/home/jonny/work/.pawnstar`, symlinked to
+- **clang-format**: pip pkg `clang-format==22.1.8` in venv `.pawnstar` beside the clones, symlinked to
   `~/.local/bin/clang-format`. MUST be 22.1.8 — the organisation standardised on it 2026-09-26
   (`reckless-technology/claude-skills`, skill `reckless-working-practice`); it was 18.1.8 before.
 - **openings.epd**: `~/pawnstar_nnue/openings.epd` = UHO_Lichess_4852_v1 (2.63M lines, the engine-testing

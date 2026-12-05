@@ -1,7 +1,7 @@
 name: Match
 
-# A long engine-versus-engine match, played on GitHub-hosted runners instead of on lin-0 (the organization's one
-# self-hosted Linux machine, which is also where the hand-run matches used to go - and while one ran there, no
+# A long engine-versus-engine match, played on GitHub-hosted runners instead of on the organization's one
+# self-hosted Linux match machine (which is also where the hand-run matches used to go - and while one ran there, no
 # private repository could push without biasing it). Manual only: nothing here runs on a push or a pull request.
 #
 # This file is the FIRST CALLER of the reusable workflow match-core.yml, and holds only what is Pawnstar's:

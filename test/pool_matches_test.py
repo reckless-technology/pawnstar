@@ -298,7 +298,7 @@ def test_clopper_pearson_lower_limit() -> None:
 def test_strength_matches_of_2026_11_07() -> None:
     """Two more completed matches, whose vectors were recounted from their PGNs on two routes and agree.
 
-    Trebuchet 1.0.0 vs Pawnstar 2.2.0 and runF vs cap2, 4000 games each at 8+0.08 on reckless-ci-lin-0.
+    Trebuchet 1.0.0 vs Pawnstar 2.2.0 and runF vs cap2, 4000 games each at 8+0.08 on a Linux match machine.
     """
     trebuchet = pool_matches.analyze([2, 100, 590, 940, 368])
     check_close(trebuchet.elo, 144.30, 2, "strength: Trebuchet vs Pawnstar 2.2.0 at +144.30")

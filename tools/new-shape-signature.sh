@@ -286,7 +286,7 @@ check_one() {
 
 # The six positions and their reference results: depth 8, single-threaded, book off, Hash 64 MB, over the
 # synthetic net checked above. Reproduced by all three ports — C++ (clang 22 on Windows, clang 18 on
-# reckless-ci-lin-2), Rust and Go — on 2026-10-27. These are the numbers; do not adjust them to match a
+# a Linux CI machine), Rust and Go — on 2026-10-27. These are the numbers; do not adjust them to match a
 # build. The last two put the kings on d1/d8 and e1/e8, either side of the mirror boundary, so the search
 # spends its time in positions whose perspectives keep crossing it: the case that is SILENT when the
 # incremental refresh rule is wrong, because on the mirrored map a king stepping d1->e1 keeps its bucket

@@ -54,7 +54,7 @@
 /// +9.99 Elo at 8+0.08 (8,000 games) and +1.13 at 12+0.12 (12,000 games) against v12 — so this is a
 /// recorded difference, not a regression to chase.
 ///
-/// Verified across the three ports on 2026-10-30 (the Legion, Windows): each port's own binary, Hash pinned
+/// Verified across the three ports on 2026-10-30 (a Windows laptop): each port's own binary, Hash pinned
 /// to 64 MB, single-threaded, book off, over all 24 positions at depths 7, 8, 9, 10 and 11 — identical best
 /// move *and* identical node count in all 120 position/depth pairs in C++, Rust and Go. So the two moved
 /// positions moved in all three, as bit-exactness requires, and the three repositories' sets are three

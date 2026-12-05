@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Absolute nodes per second per engine, measured INSIDE a match at the concurrency it actually ran at.
 
-`bench` and `tools/rate.sh` measure an idle machine. A match does not run on an idle machine: lin-0's
-"16 cores" are 16 threads on 8 physical cores, and at the harness default concurrency of 14 each engine
+`bench` and `tools/rate.sh` measure an idle machine. A match does not run on an idle machine: the Linux
+match machine's "16 cores" are 16 threads on 8 physical cores, and at the harness default concurrency of 14 each engine
 gets well under half the rate an idle bench reports - so an idle figure overstates match speed by about
 2.2x there, and a candidate that benches 6.4% faster can be no faster at all under load. A percentage of a
 machine's own idle rate is also not comparable across machines. Both of those are fixed by reporting the

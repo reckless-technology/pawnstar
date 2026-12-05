@@ -1,6 +1,6 @@
 # `.claude/` — checked-in Claude Code project config
 
-- `settings.json` — project permissions / settings.
+- `settings.json`, `settings.local.json` — per-machine permissions; not tracked (`.gitignore`).
 - `memory/` — Claude Code's file-based project memories (the `MEMORY.md` index plus one file per
   memory). These are version-controlled here so they travel with the repo.
 
@@ -13,8 +13,8 @@ working directory:
 ~/.claude/projects/<cwd-with-slashes-as-dashes>/memory
 ```
 
-e.g. for `/home/jonny/work/pawnstar` that is
-`~/.claude/projects/-home-jonny-work-pawnstar/memory`.
+e.g. for `/home/user/work/pawnstar` that is
+`~/.claude/projects/-home-user-work-pawnstar/memory`.
 
 To keep the real files in the repo, that live directory is a **symlink** to `<repo>/.claude/memory`, so
 every memory edit is an ordinary repo change you can commit and push.
