@@ -52,7 +52,7 @@ every confidence interval the matches produce.
 - **The quality filter is frequency, nothing else.** Each accepted game's first 16 plies go into a
   prefix tree; a move is kept only where at least **8 games, and 1% of the games reaching the position** games played it from that position. A
   move a dozen-plus strong players chose does not need a second opinion, so the book was not screened
-  against the engine's judgement when it was first built. **It was screened on 2026-10-31**, at a 100 cp
+  against the engine's judgment when it was first built. **It was screened on 2026-10-31**, at a 100 cp
   margin with `pawnstar-v20.bin` at depth 12: 555 of its 8,923 (position, move) pairs were marked, which is
   1,172 `?` marks over 120 distinct moves in the file, and 84 lines were added - the engine's own choice,
   unmarked - for the positions whose every move was marked and which would otherwise have had nothing to
@@ -93,6 +93,6 @@ every confidence interval the matches produce.
 
 The same 385-line book was byte-identical in `pawnstar-rs` and in `pawnstar-go` (as `engine/book.txt`,
 `go:embed`ed), and the `license` notice is 30-of-32 lines identical across the three by design. **The new
-book is the single canonical artefact: copy the bytes, do not regenerate.** Regenerating would produce a
+book is the single canonical artifact: copy the bytes, do not regenerate.** Regenerating would produce a
 different file (the header carries a timestamp, and a different month would differ entirely), and the three
 ports are meant to be bit-exact.

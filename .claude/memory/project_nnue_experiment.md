@@ -67,7 +67,7 @@ and a non-CCRL TC; treat as approximate. AICE 0.99.2 can't be driven by fastches
     NOT from refreshes (only **1.9%** of updates in real search). Cause is ~2x cache pressure from the 4x
     larger feature-weight table (3.1MB vs 786KB; two hot king-bucket banks ~1.5MB working set) + minor
     two-pass DiffSide overhead. Same "wins eval, loses clock" wall as 1024, here via memory not arithmetic.
-  - **SPEED FIXED -> king-buckets now WINS on the clock too (shippable).** Two engine optimisations
+  - **SPEED FIXED -> king-buckets now WINS on the clock too (shippable).** Two engine optimizations
     (branch `kingbuckets-4`): (a) **lockless 8MB eval cache** memoising NNUE static eval by zobrist
     (48-bit key / 16-bit score; 42% hit rate, ~5%); (b) **single-pass `Update`** — the big one: the
     per-move accumulator cost is dominated by the 12-piece-type bitboard scan, and the original two-pass
@@ -122,7 +122,7 @@ and a non-CCRL TC; treat as approximate. AICE 0.99.2 can't be driven by fastches
 - Scaled the **same 512×4 arch** from v6's 818M to **2.31B positions** (v6's kbbig/shuffled.data + 4 new
   big PlentyChess shards; a clean SUPERSET), trained **SBS=120 / BPS=3688 (~7.25B
   samples, ~3 epochs)** vs v6's SBS=40. Orchestrator: `~/pawnstar_nnue/run_v7.sh`; net
-  `~/pawnstar_nnue/v7/pawnstar-v7.bin` (stamped, 3148896 bytes) + raw `quantised-raw.bin`.
+  `~/pawnstar_nnue/v7/pawnstar-v7.bin` (stamped, 3148896 bytes) + raw `quantized-raw.bin`.
 - **SPRT v7 vs v6 (same binary, EvalFile differs): fixed depth 8 = +29.96 ± 14.05 (1174 games, H1
   accepted); tc 8+0.08 = +20.73 ± 12.73 (1762 games, H1 accepted).** Decisive on BOTH axes — same
   arch/speed, so the eval gain carries to the clock (no speed cost to recover, unlike width/buckets).
@@ -225,7 +225,7 @@ and a non-CCRL TC; treat as approximate. AICE 0.99.2 can't be driven by fastches
 - **Reusable workflow notes for the next data scale-up:** the bullet trainer copy in the checkout drifts —
   ALWAYS re-`cp tools/bullet/pawnstar*.rs $BULLET/examples/` + rebuild before training (the installed copy
   was stale at HIDDEN_SIZE=1536 from the rejected experiment). Shuffle of the 122GB pool needs
-  `--mem-used-mb 8192` on this 16GB box (not 16384). SB1 4-bank spot-check = quantised.bin 6,297,664 B.
+  `--mem-used-mb 8192` on this 16GB box (not 16384). SB1 4-bank spot-check = quantized.bin 6,297,664 B.
 - Next lever: yet more data (still only ~18% of pool), or a finer/more king buckets (8, or file+rank).
 
 **Update (2026-06-22) — v11: MORE DATA again. Scaled v10 arch 3.82B→6.05B, beat v10 by +9.28 Elo. SHIPPED (pushed to main).**

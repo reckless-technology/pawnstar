@@ -18,7 +18,7 @@ specification is the `reckless-nnue` skill; this note is only what is specific t
 
 ## The trap that is silent, and the shape of the fix
 
-A perspective can be updated incrementally only while its weight bank, its square flip and its colour
+A perspective can be updated incrementally only while its weight bank, its square flip and its color
 flip all stay put. Before mirroring there was exactly one way for that to fail — a king crossing a bucket
 boundary — and the code compared bucket indices, which was correct.
 
@@ -86,7 +86,7 @@ only place in the engine that needs to.
 Its sibling: `LoadFromMemory` used to clear `loaded_` on entry, so a refused `setoption name EvalFile`
 left the engine answering `readyok` with weight arrays `Load` had never filled. Every check already ran
 before a weight was written, so simply not clearing it makes a refused net **change nothing** — the net
-that was playing is still playing. `test_uci_commands` had asserted the old behaviour, i.e. it was
+that was playing is still playing. `test_uci_commands` had asserted the old behavior, i.e. it was
 codifying the bug; the two no-net diagnostics it reached *by breaking* the loaded net are now reached on a
 fresh `Game` that never loaded one.
 

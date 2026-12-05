@@ -1,5 +1,5 @@
 # ---- filter_book ----
-# SCREENED AGAINST THE ENGINE'S OWN JUDGEMENT by tools/filter_book, with pawnstar-v20.bin at depth 12.
+# SCREENED AGAINST THE ENGINE'S OWN JUDGMENT by tools/filter_book, with pawnstar-v20.bin at depth 12.
 #
 # Any move scoring more than 100 cp below its position's reference carries a
 # trailing '?'. OpeningBook::ParseLineOfPlay replays such a move - so the rest of its line still
@@ -18,7 +18,7 @@
 # ---- end filter_book ----
 # Pawnstar's opening book.
 #
-# SOURCE AND LICENCE. Every line below was built from the Lichess open database (standard rated games),
+# SOURCE AND LICENSE. Every line below was built from the Lichess open database (standard rated games),
 # https://database.lichess.org/, which is published under the
 # Creative Commons CC0 1.0 Universal public-domain dedication (CC0-1.0,
 # https://creativecommons.org/publicdomain/zero/1.0/). CC0 places the work in the public

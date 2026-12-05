@@ -706,7 +706,7 @@ void PlayGame(const Options &options, Game &game, OpeningSchedule &openings, std
         const bool was_searched = game.last_search_node_count_ != 0;
 
         // Was the game already decided before it was played? A random opening line can reach a position one
-        // side is lost in, and the resign adjudication then ends the game a few plies later having learnt
+        // side is lost in, and the resign adjudication then ends the game a few plies later having learned
         // almost nothing. The count of those is how the random-ply setting is judged (the file header).
         if (was_searched && !has_first_search)
         {

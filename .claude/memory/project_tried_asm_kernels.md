@@ -18,7 +18,7 @@ intrinsics leave to the compiler.
 the VNNI dot), 10 interleaved `bench` runs each: intrinsic **median 1768k nps** vs asm **1708k nps**; asm
 lost pairwise in **9/10** rounds (incl. the warm high-turbo rounds).
 
-**Why it lost:** the asm materialises all SCReLU activations to a stack buffer, then dots in a second pass —
+**Why it lost:** the asm materializes all SCReLU activations to a stack buffer, then dots in a second pass —
 the ~2 KB store/reload + the lost activation↔dot interleaving cost more than the multi-accumulator break
 gained. clang already schedules the fused single-accumulator reduction well, so there was little latency to
 reclaim. A *fused* asm (ScReluU8 in asm, no buffer) was considered but not attempted — ceiling ≈ match clang,

@@ -7,7 +7,7 @@ metadata:
   originSessionId: 9c8f1d8c-5768-4b87-83c0-07d07141f44a
 ---
 
-**STALE (correction 2026-11-24): a June 2026 inventory of a machine since replaced.** Paths, versions and the "clang-format 18.1.8" note below are history (clang-format is **22.1.8** organisation-wide since 2026-09-26, and the NNUE trainer scripts under `tools/` carry what a fresh machine needs). What each current development machine carries is in `reckless-working-practice`, `references/dev-machines.md`; the CUDA 13.2 / bullet smoke-test result is the part likely to still hold.
+**STALE (correction 2026-11-24): a June 2026 inventory of a machine since replaced.** Paths, versions and the "clang-format 18.1.8" note below are history (clang-format is **22.1.8** organization-wide since 2026-09-26, and the NNUE trainer scripts under `tools/` carry what a fresh machine needs). What each current development machine carries is in `reckless-working-practice`, `references/dev-machines.md`; the CUDA 13.2 / bullet smoke-test result is the part likely to still hold.
 
 The dev/training/testing stack was rebuilt from scratch on a NEW machine (2026-06-23, Linux Mint 22.3,
 32 cores). None of it is version-controlled, so a future fresh checkout must redo this. As-restored state:
@@ -26,9 +26,9 @@ The dev/training/testing stack was rebuilt from scratch on a NEW machine (2026-0
   notes in [[project_nnue_experiment]]. CUDA libs are on the loader path, so the v11 `LD_LIBRARY_PATH`
   gotcha no longer applies. The pinned (CUDA-12-era) bullet NVRTC kernels compile + run fine on CUDA 13.2 /
   sm_89. **Smoke-tested end-to-end**: trains at **~2.4M pos/sec (~7× the old 1050 Ti's ~345K)**, writes a
-  `quantised.bin` of exactly 6,297,664 B = the correct v11 arch (1024 + 4 file-pair buckets).
+  `quantized.bin` of exactly 6,297,664 B = the correct v11 arch (1024 + 4 file-pair buckets).
 - **clang-format**: pip pkg `clang-format==22.1.8` in venv `.pawnstar` beside the clones, symlinked to
-  `~/.local/bin/clang-format`. MUST be 22.1.8 — the organisation standardised on it 2026-09-26
+  `~/.local/bin/clang-format`. MUST be 22.1.8 — the organization standardized on it 2026-09-26
   (`reckless-technology/claude-skills`, skill `reckless-working-practice`); it was 18.1.8 before.
 - **openings.epd**: `~/pawnstar_nnue/openings.epd` = UHO_Lichess_4852_v1 (2.63M lines, the engine-testing
   standard), downloaded fresh (the user's old curated openings file was not backed up).

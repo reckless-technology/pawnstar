@@ -321,7 +321,7 @@ int main(int argc, char **argv)
                     err_sum[S] / std::max<std::size_t>(1, positions.size()), err_max[S], (long long)sat_over[S],
                     (long long)sat_pairs[S], 100.0 * sat_over[S] / std::max<std::int64_t>(1, sat_pairs[S]));
     }
-    std::printf("  (int16 cross-check tolerance is +-2 cp; bullet quantise rounding alone is ~<=2 cp.\n");
+    std::printf("  (int16 cross-check tolerance is +-2 cp; bullet quantize rounding alone is ~<=2 cp.\n");
     std::printf("   S=8 maps SCReLU's [0,QA^2=65025] onto uint8 [0,254] with no extra clamp — the natural fit.)\n\n");
 
     // ---- Phase 0: per-call kernel cost ---------------------------------------------------------------------

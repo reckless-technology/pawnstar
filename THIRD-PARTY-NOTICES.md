@@ -22,12 +22,12 @@ data**, and so is every network Pawnstar ships from release 2.0.0 onward. That d
 under the Open Database License, so this notice accompanies the network wherever it goes.
 
 - **Source:** Leela Chess Zero self-play training data, <https://storage.lczero.org/files/training_data/>
-- **Database licence:** Open Database License 1.0 (`ODbL-1.0`),
+- **Database license:** Open Database License 1.0 (`ODbL-1.0`),
   <http://opendatacommons.org/licenses/odbl/1.0/>
-- **Contents licence:** Database Contents License 1.0 (`DbCL-1.0`),
+- **Contents license:** Database Contents License 1.0 (`DbCL-1.0`),
   <http://opendatacommons.org/licenses/dbcl/1.0/>
 - **The runs the v20 training pool was built from:** `test91`, 62.83% of its 6,143,698,748 positions, and
-  `test60`, the other 37.17%. Both were extracted with `tools/lc0_extract`, which records the licence, the
+  `test60`, the other 37.17%. Both were extracted with `tools/lc0_extract`, which records the license, the
   source URL and the run in a provenance sidecar beside every training shard it writes.
 
 The attribution, in the form `tools/lc0_extract` writes into each of those sidecars, one line per run:
@@ -42,20 +42,20 @@ The attribution, in the form `tools/lc0_extract` writes into each of those sidec
 
 **What this notice means, and what it does not.** A trained network is a *Produced Work* under ODbL §1.0. The
 obligation that attaches to distributing a Produced Work is **this notice** — naming the source database and its
-licence — and that is the whole of it.
+license — and that is the whole of it.
 
 - **ODbL does not require the network itself to be licensed under ODbL.** `nnue/pawnstar-v20.bin` is not a
-  database and is not offered under ODbL; it is a Produced Work derived from an ODbL database, and the licence
+  database and is not offered under ODbL; it is a Produced Work derived from an ODbL database, and the license
   places no licensing condition on a Produced Work. ODbL's share-alike applies to the database, not to what is
-  learnt from it.
+  learned from it.
 - **Nor does the network become GPL merely because this project's GPLv3 code and tooling trained it.** The GPL
-  covers Pawnstar's program and its source; the network file is data shipped alongside it, and neither licence
+  covers Pawnstar's program and its source; the network file is data shipped alongside it, and neither license
   makes the other reach it.
 - **No part of the database is redistributed here.** The archives are downloaded from the address above;
   `tools/lc0_extract` reads them as a stream and writes training shards, and neither the archives nor the
   shards are in this repository or in any release.
 
-The licence text below is the `LICENSE` member that every training-data tar carries, quoted unaltered (it is
+The license text below is the `LICENSE` member that every training-data tar carries, quoted unaltered (it is
 also quoted in `tools/lc0_extract.h`, where the reasoning above is recorded in full):
 
 ```text
@@ -118,7 +118,7 @@ used, the counts and the SHA-256 of exactly the bytes read. `tools/make_book.cpp
 `nnue/openings.epd` (the match opening set, built by `tools/make_openings.sh`) is derived from the same book.
 
 **84 of its 3,328 lines end in a move this engine chose, not one the database played.** The book was screened
-against the engine's own judgement at depth 12 with a 100 cp margin, by `amphitheater-cli screenbook` in the
+against the engine's own judgment at depth 12 with a 100 cp margin, by `amphitheater-cli screenbook` in the
 public `amphitheater-chess` repository: a move scoring more than the margin below its position's best carries a
 trailing `?`, which the loader replays but never selects, and where that left a position with nothing it could
 play, the engine's own choice was added there. The book's own header says so of them and gathers them in a
@@ -138,7 +138,7 @@ provenance claim is made checkable, and Lichess made the database freely availab
 because it is right. Nobody downstream of Pawnstar inherits a condition from this section — there is none to
 inherit, and the book carries no third party's restriction.
 
-That matters here for a reason worth recording. **The book this replaced did not have a licence anybody could
+That matters here for a reason worth recording. **The book this replaced did not have a license anybody could
 point to.** It was derived from TSCP's `book.txt` and was described throughout this repository as public
 domain; TSCP is Copyright 1997 Tom Kerrigan, and the only permission ever located for it was an informal 2002
 email allowing use "as long as you're not making any money off of it" — a non-commercial permission, which is

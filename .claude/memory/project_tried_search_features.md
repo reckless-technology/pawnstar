@@ -76,7 +76,7 @@ Search features already experimented on in Pawnstar (SPRT-tested) — do not re-
   Hash/Threads options. Staged movegen is SHELVED (see make/unmake bullet above).
 
 - **Correction history (pawn-keyed): REJECTED, neutral/-3 Elo** (2026-06-20, not shipped, reverted). A
-  per-colour 16384-entry table keyed by a hash of the pawn bitboards, holding a depth-weighted EMA of
+  per-color 16384-entry table keyed by a hash of the pawn bitboards, holding a depth-weighted EMA of
   (search score − raw static eval); the raw NNUE static eval was corrected by it before RFP/null-move used
   it, updated at the three non-PV resolution points (TT-move cutoff, loop cutoff, all-node) gated on quiet
   moves + one-sided bound direction. Constants: grain 256, clamp ±48 cp, weight min(depth+1,16)/256.
@@ -162,7 +162,7 @@ Search features already experimented on in Pawnstar (SPRT-tested) — do not re-
   and wreck RFP/null-move/qsearch selection. A "cheap proxy" would have to *be* the net (FT-only estimate),
   which isn't cheap. **Don't re-propose lazy eval with raw material.** (Gotcha that cost a minute: the engine
   is header-only, so `make` rebuilds only the engine — test binaries embed the engine code and must be
-  rebuilt (`make check`/`make tests`) after reverting, else a stale test binary shows the old behaviour.)
+  rebuilt (`make check`/`make tests`) after reverting, else a stale test binary shows the old behavior.)
 
 **How to apply:** before recommending a search/eval change, assume Jonny may have already SPRT-tested it
 and ask. The SPRT harness (`tools/run_sprt.sh` + fastchess) is the arbiter — he tests changes rather

@@ -17,7 +17,7 @@ Key decisions:
 - **Magics are precomputed constants**, not searched at startup. `kBishopMagicNumbers` / `kRookMagicNumbers`
   in [generated_data.h](src/generated_data.h) hold 64+64 baked-in multipliers. Only the attack/index tables
   are *filled* at startup (cheap). Regenerate the constants with **`tools/dump_magics`** (wired into the
-  Makefile + CMake `tools` targets) — a fixed-seed (`0xD1CE5EED5EED5EED`) randomised search, so an unchanged
+  Makefile + CMake `tools` targets) — a fixed-seed (`0xD1CE5EED5EED5EED`) randomized search, so an unchanged
   engine reproduces them byte-identically (verified). Only needed if the occupancy-mask/attack generators
   change; the `assert` in `BuildMagicTable` fires on a stale magic.
 - **Kept the uint8_t index compression** (the user explicitly asked to, matching the old pext layout):
