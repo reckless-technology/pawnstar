@@ -11,6 +11,6 @@ that was renamed) or after switching `CXX`, which CMake caches.
 
 **Why:** this note once said to always `make clean && make`, because stale `.d` files from an earlier Makefile build
 named old paths after a rename. The `make` wrapper now configures with CMake on every invocation and picks up branch and
-knob changes itself (CLAUDE.md, "Build"), so a blanket clean only throws away a good build tree and slows every loop.
+knob changes itself (CLAUDE.md, "Build, test, format"), so a blanket clean only throws away a good build tree and slows every loop.
 
 **How to apply:** build with `make`; reach for `make clean` when the symptom above appears, then say so in the report.
