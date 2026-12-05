@@ -304,7 +304,7 @@ void HandshakesAndDiagnostics(Game &game)
     // so the engine prints it itself. These are the facts ODbL asks the notice to name, and both runs by name:
     // the attribution line is per run, and a notice that named one of them would be incomplete.
     const std::string license = Run(game, {"license"});
-    Check(Contains(license, "GNU General Public License, version 3") &&
+    Check(Contains(license, "GNU General Public License, version 3 only") && !Contains(license, "or later") &&
               Contains(license, "Leela Chess Zero self-play training data") && Contains(license, "run test91") &&
               Contains(license, "run test60") && Contains(license, "http://opendatacommons.org/licenses/odbl/1.0/") &&
               Contains(license, "http://opendatacommons.org/licenses/dbcl/1.0/") && Contains(license, "Produced Work"),

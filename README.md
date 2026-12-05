@@ -868,7 +868,7 @@ the published node counts for the standard positions.
 
 ## License
 
-Pawnstar is free software, licensed under the **GNU General Public License, version 3** (GPLv3). You may
+Pawnstar is free software, licensed under the **GNU General Public License, version 3 only** (GPLv3 only). You may
 redistribute and/or modify it under the terms of that license; it comes with **no warranty**. See the
 [LICENSE](LICENSE) file for the full text, or <https://www.gnu.org/licenses/gpl-3.0.html>.
 

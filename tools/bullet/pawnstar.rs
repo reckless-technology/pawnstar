@@ -11,7 +11,7 @@ Adapted from bullet's `simple` example (examples/simple.rs, https://github.com/j
 pinned by tools/setup_bullet.sh): Copyright (c) 2023 Jamie Whiting, MIT license. The imports, the QA/QB/SCALE
 constants, the save-format list, the loss function, the two-layer SCReLU network and the schedule and
 loader layout follow that example. Its license text is reproduced in THIRD-PARTY-NOTICES.md at the root of
-this repository; this file as a whole is distributed under the repository's GPLv3.
+this repository; this file as a whole is distributed under the repository's GPLv3 only.
 
 This is the shape every engine has shipped since release 2.0.0 (pawnstar 2.0.0 / trebuchet (then numbered 3.0.0),
 2026-10-30), whose v20 net was trained entirely on Leela Chess Zero self-play data. Two things differ

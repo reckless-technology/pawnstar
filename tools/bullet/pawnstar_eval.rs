@@ -14,7 +14,7 @@ dequantization order follow bullet's `simple` example (examples/simple.rs); the 
 king-bucket offset and the mirror flip are those of bullet's `Chess768` and `ChessBucketsMirrored` input
 types (crates/bullet_lib/src/game/inputs), and the head selection is that of `MaterialCount`
 (crates/bullet_lib/src/game/outputs.rs). Its license text is reproduced in THIRD-PARTY-NOTICES.md at the
-root of this repository; this file as a whole is distributed under the repository's GPLv3.
+root of this repository; this file as a whole is distributed under the repository's GPLv3 only.
 
 Usage:  cargo run --release --example pawnstar_eval -- <net.bin> [fens.txt]
 */
