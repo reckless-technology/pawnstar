@@ -1,8 +1,8 @@
 # Third-party notices
 
-Pawnstar is distributed under the GNU General Public License, version 3 (see [LICENSE](LICENSE)). Two things
-in it carry a third party's notice, both notices follow, and a third thing is credited although nothing
-requires it.
+Pawnstar is distributed under the GNU General Public License, version 3 only (see [LICENSE](LICENSE)); it is not
+licensed under any later version. Two things in it carry a third party's notice, both notices follow, and a third
+thing is credited although nothing requires it.
 
 - **The shipped network.** `nnue/pawnstar-v20.bin` was trained entirely on a database published under the
   Open Database License, which obliges a notice naming the source wherever a work trained on it is

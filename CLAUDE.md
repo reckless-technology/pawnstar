@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Pawnstar is a UCI chess engine in header-only C++23: bitboards, magic-bitboard sliders, Lazy SMP alpha-beta search and
-an NNUE evaluation that is the only evaluator. It is **public (GPLv3)**: nothing private goes into a file, a commit
+an NNUE evaluation that is the only evaluator. It is **public (GPLv3 only)**: nothing private goes into a file, a commit
 message or an issue here. Two **bit-exact ports** follow it, `pawnstar-rs` (Rust) and `pawnstar-go` (Go).
 
 The working rules every session loads are in `~/.claude/CLAUDE.md`; this file holds what is specific to this

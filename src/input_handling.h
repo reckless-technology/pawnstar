@@ -610,7 +610,7 @@ inline void handle_position(Game &game, std::span<std::string> args)
 /// sentence about the courtesy, along with the sentence distinguishing the 84 lines this engine
 /// chose from the lines the database played.
 inline constexpr std::array kLicenseNotice = {
-    "Pawnstar is free software under the GNU General Public License, version 3,\n",
+    "Pawnstar is free software under the GNU General Public License, version 3 only,\n",
     "and comes with NO WARRANTY. See <https://www.gnu.org/licenses/gpl-3.0.html>.\n",
     "\n",
     "Third-party notices (the full text is THIRD-PARTY-NOTICES.md in the source):\n",
