@@ -409,7 +409,7 @@ transposition-table hit on a PV entry does not add a ply (see the PV extension b
 depth-3 pass. If a pass is cut anyway, a cancel never decides the move by itself: the root's table move is played if
 its entry is deeper than `kStartDepth`, else the best move of the completed depth-1 pass, else the best move the cut
 pass completed. With no hard limit (fixed depth, `go infinite`, `bench`) the depth-3 pass runs alone and prints
-nothing, exactly as before, so the `bench` signature (5,617,906) is unchanged. Measured for the C++ engine on one of the project's Linux match machines (lin-0), 2026-11-08, 2.3.1's change against 2.3.0, with the Elo as measured match scores and 95% intervals: +3.65 (−8.24..+15.53) Elo at 1+0.01, with 0 against 24
+nothing, exactly as before, so the `bench` signature (5,617,906) is unchanged. Measured for the C++ engine on one of the project's Linux match machines, 2026-11-08, 2.3.1's change against 2.3.0, with the Elo as measured match scores and 95% intervals: +3.65 (−8.24..+15.53) Elo at 1+0.01, with 0 against 24
 moves played with no search that were not forced; +1.74 (−11.65..+15.13) at 8+0.08, 0 against 22 — a fix for
 unsearched moves, not a measured strength gain.
 
@@ -818,10 +818,10 @@ Pawnstar has no official CCRL rating. The figures currently tracked are:
   thread, 8+0.08 for v4 and v6, 40 moves in 60 s for v7 on 2026-06-16), against ~2350 for the since-removed
   hand-crafted eval (8+0.08, single thread). The shipped `nnue/pawnstar-v20.bin` has **not** been rated against
   rated engines; it is the net now shipped, and **non-inferior** to the v12 it replaced, not shown stronger: against v12 it measured
-  +9.99 Elo at 8+0.08 (8,000 games, on lin-0, 2026-10-30; 95% +2.42..+17.57, widened for opening replay and an
-  estimate, since that arm's PGNs were not written; biased upward, as the run was extended because its first stage looked
-  good) and +1.13 at 12+0.12 (12,000 games on lin-0 and lin-2, 2026-10-30; 95% −5.63..+7.89 widened for opening replay,
-  −3.17..+5.43 nominal), i.e. a gain at fast time controls and level at slower ones — see
+  +9.99 Elo at 8+0.08 (8,000 games, on a Linux match machine, 2026-10-30; 95% +2.42..+17.57, widened for opening
+  replay and an estimate, since that arm's PGNs were not written; biased upward, as the run was extended because its
+  first stage looked good) and +1.13 at 12+0.12 (12,000 games on two Linux match machines, 2026-10-30; 95%
+  −5.63..+7.89 widened for opening replay, −3.17..+5.43 nominal), i.e. a gain at fast time controls and level at slower ones — see
   [nnue/README.md](nnue/README.md) §7. The CCRL-ballpark figures
   anchor only as well as their opponents. At equal *time*, the incremental accumulator is
   worth ~+80 Elo over a full refresh and the AVX2 SIMD kernels a further ~+180 Elo over the scalar
