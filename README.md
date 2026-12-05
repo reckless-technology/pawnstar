@@ -20,7 +20,7 @@ Legal move generation (perft) ran at roughly 600 million moves per second on one
 - Internal iterative reduction, reverse futility pruning, null-move pruning, late-move pruning + reductions,
   and per-thread move ordering (killers, countermove, main + 1-ply continuation history).
 - Quiescence search over captures and promotions (SEE-pruned).
-- **NNUE** evaluation (efficiently-updatable neural network) — a perspective net (currently 1024-wide with 8 king buckets). A net is loaded at startup; load a different one at runtime with `setoption name EvalFile`.
+- **NNUE** evaluation (efficiently-updatable neural network) — a perspective net, 1024 wide, with 8 horizontally mirrored king buckets and 8 material output heads. A net is loaded at startup; load a different one at runtime with `setoption name EvalFile`.
 - Configurable `Hash` and `Threads` UCI options, and **pondering** (think on the opponent's clock).
 - Optional opening book (`pawnstar.book`).
 
