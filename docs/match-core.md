@@ -149,7 +149,7 @@ A private caller may use this workflow because this repository is public. The ca
 
 * A hosted runner is 4 vCPUs (2 cores with SMT), 16 GB, and **its CPU model is not fixed**, so nps varies up to 1.7x
   between chunks; a time-control match is fair within a chunk (both engines on one machine) and only approximately
-  comparable with lin-0. Read the per-chunk table. A fixed-depth match is deterministic across machines.
+  comparable with the self-hosted machine's. Read the per-chunk table. A fixed-depth match is deterministic across machines.
 * The openings: a set shorter than `first_opening + games/2 - 1` is refused. Duplicates *inside* a set are not
   detected (Pawnstar's `nnue/openings.epd` has some within its first 200 lines).
 * `max-parallel` is 40 (the organization's public repositories share about 60 hosted jobs).
