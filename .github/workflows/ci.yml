@@ -369,9 +369,9 @@ jobs:
           # exits there and needs no engine, while the idle cases walk on and fail later — which is why they
           # assert on the note rather than on the exit status.
           printf '%s\n' \
-            'bash /home/jonny/sprt/arm1_runner_sample.sh pgrep -x Runner.Worker' \
-            'tail -f /home/jonny/sprt/logs/Runner.Worker.log' \
-            'ssh -4 jonny@192.168.50.22 pgrep -x Runner.Worker' > argv-style-mentions.txt
+            'bash /home/operator/sprt/arm1_runner_sample.sh pgrep -x Runner.Worker' \
+            'tail -f /home/operator/sprt/logs/Runner.Worker.log' \
+            'ssh -4 operator@192.0.2.22 pgrep -x Runner.Worker' > argv-style-mentions.txt
           printf '%s\n' bash grep ps sshd > names-idle.txt
           printf '%s\n' bash Runner.Worker grep > names-busy.txt
 

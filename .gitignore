@@ -3,6 +3,9 @@ doc/html/
 
 # Claude Code git worktrees (machine-local, created by EnterWorktree)
 .claude/worktrees/
+# Claude Code's per-machine permission allow-lists
+.claude/settings.json
+.claude/settings.local.json
 
 # fastchess resumable tournament config (written into the cwd during SPRT runs)
 config.json

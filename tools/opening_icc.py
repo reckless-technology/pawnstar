@@ -73,25 +73,25 @@ this tool corrects. As the pairs grow, the corrected variance does not go to zer
 the pair-score variance - a floor set by the number of OPENINGS, not the number of games. More games on the
 same openings in the same conditions cannot buy past it; more openings can.
 
-WHAT THE CORRELATION TURNED OUT TO BE, measured on the v20-vs-v12 campaign on reckless-ci-lin-0 and lin-2,
-2026-10-30, because the mechanism decides what the floor means. It is NOT a stable "this opening suits the
+WHAT THE CORRELATION TURNED OUT TO BE, measured on the v20-vs-v12 campaign on two Linux match machines,
+A and B, 2026-10-30, because the mechanism decides what the floor means. It is NOT a stable "this opening suits the
 candidate" effect: the per-opening pair-score means of the two machines' arms correlate at only r = +0.07
 (t = 1.21 on 296 df) over the 298 openings they both drew, where a stable opening effect of the measured
 size would show r of about 0.4. It IS replay of the SAME GAME: the engine is near-deterministic at a fixed
 budget with its book off, so on one machine a replayed opening often produces a verbatim repeat - 5.4% of
-the 8,000 games in the lin-2 arm were exact repeats of another game in it (one line appeared 13 times),
-against 0.5% in the lin-0 arm, and the two arms' ICCs (0.140 and 0.061) rank the same way. A verbatim
+the 8,000 games in the B arm were exact repeats of another game in it (one line appeared 13 times),
+against 0.5% in the A arm, and the two arms' ICCs (0.140 and 0.061) rank the same way. A verbatim
 repeat carries no information at all, which is why the inflation is real; and because the duplicates are
 machine-local, the floor is a floor for a run on one machine rather than for the opening set as such. A
 permutation null confirms the estimator itself is unbiased: shuffling which opening each pair is attributed
 to gives ICC -0.001 +- 0.004, against the measured +0.075 - twenty sigma.
 
 AND THE ICC IS STABLE IN THE PAIR COUNT, WHICH IS WHAT LETS ONE MATCH'S VALUE BE USED FOR ANOTHER'S. Over
-the lin-2 arm's own chunks, taken two, four, six and eight at a time - the same machine, the same engines,
+the B arm's own chunks, taken two, four, six and eight at a time - the same machine, the same engines,
 the same stream of games - the ICC measures 0.188, 0.144, 0.144 and 0.140 as the pairs per opening go 3.4,
 7.0, 10.5 and 13.9. Flat from about seven pairs an opening upward, which is what the model says it should
-be: the ICC is a property of the conditions and `m_effective` carries the growth. So the lin-0 arm's 0.061
-and the lin-2 arm's 0.140 are a real difference between the two MACHINES, not an artifact of their
+be: the ICC is a property of the conditions and `m_effective` carries the growth. So the A arm's 0.061
+and the B arm's 0.140 are a real difference between the two MACHINES, not an artifact of their
 different sizes, and a match with no PGN of its own is best corrected with the ICC measured on the machine
 it ran on - at that match's own `m_effective`, never at the one the ICC was measured at.
 
