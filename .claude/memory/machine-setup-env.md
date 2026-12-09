@@ -9,6 +9,8 @@ metadata:
 
 **STALE (correction 2026-11-24): a June 2026 inventory of a machine since replaced.** Paths, versions and the "clang-format 18.1.8" note below are history (clang-format is **22.1.8** organization-wide since 2026-09-26, and the NNUE trainer scripts under `tools/` carry what a fresh machine needs). What each current development machine carries is in `reckless-working-practice`, `references/dev-machines.md`; the CUDA 13.2 / bullet smoke-test result is the part likely to still hold.
 
+The clang-format pin is 23.1.5 since 2026-12-09; every version below is history.
+
 The dev/training/testing stack was rebuilt from scratch on a NEW machine (2026-06-23, Linux Mint 22.3,
 32 cores). None of it is version-controlled, so a future fresh checkout must redo this. As-restored state:
 
