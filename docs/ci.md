@@ -24,7 +24,7 @@ can merge).
 
 **The compiler and the formatter are pinned to different majors, on purpose.** The build is clang-18 (`CXX=clang++-18`,
 from apt). clang-format is **23.1.5**, installed from the PyPI wheel into a venv of the job's own — not apt, which
-carries no `clang-format-23`. Since 2026-12-08 that version (22.1.8 from 2026-09-26) is the standard across the whole organization, so CI and a
+carries no `clang-format-23`. Since 2026-12-09 that version (22.1.8 from 2026-09-26) is the standard across the whole organization, so CI and a
 developer's pre-commit hook agree; it was 18 here until that day, and moving cost two files of whitespace. Do not "tidy"
 the mismatch by aligning them: a clang-format of the wrong major restyles code that is already correct, and the pin is
 what stops that. See `reckless-technology/claude-skills`, skill `reckless-working-practice`.
