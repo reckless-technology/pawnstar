@@ -32,7 +32,7 @@ Run `make clean` after switching `CXX`, or if a build ever looks stale. The vers
 nearest annotated `vMAJOR.MINOR` tag and the commits since); nothing is edited to release. Full account:
 `docs/building.md`.
 
-Format with the pinned **clang-format 22.1.8** (Microsoft base style, 120 columns, `.clang-format`); the CI `format`
+Format with the pinned **clang-format 23.1.5** (Microsoft base style, 120 columns, `.clang-format`); the CI `format`
 job checks the **whole tree**, not just the files you edited.
 
 ## This repository's rules
@@ -48,7 +48,7 @@ job checks the **whole tree**, not just the files you edited.
   on a branch up to date with `main`. Push policy for every repository:
   `~/.claude/skills/reckless-working-practice/references/repo-policies.md`.
 - **The compiler and the formatter are pinned to different majors on purpose** (2026-09-26): CI builds with clang-18
-  from apt and formats with clang-format 22.1.8 from the PyPI wheel. Do not align them: the wrong major restyles code
+  from apt and formats with clang-format 23.1.5 from the PyPI wheel. Do not align them: the wrong major restyles code
   that is already correct.
 - **CMake is the one build system of record on every platform**, `Makefile` and `tools/build.ps1` being wrappers over
   it, and **the engine is header-only**: the only compiled engine translation unit is `main.cpp`, and each test and tool

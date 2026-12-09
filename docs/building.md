@@ -8,7 +8,7 @@ building, testing, debugging and formatting need - clang, CMake and Ninja (Visua
 added behind a UAC prompt, and its clang component unless a standalone LLVM for the MSVC ABI is there to build with
 instead - the report says which clang the build will use; apt's `clang-18` on Linux; Xcode's clang and Homebrew's
 CMake and Ninja on macOS), a bash >= 4 for the UCI suite (Git Bash on Windows, Homebrew's on macOS) and clang-format
-22.1.8 through uv - plus the git hooks, checking each first, so they are safe to run again; `-Check` / `--check` only
+23.1.5 through uv - plus the git hooks, checking each first, so they are safe to run again; `-Check` / `--check` only
 reports. `-Docs` / `--docs` adds Doxygen and Graphviz (on Windows into the user's profile from their zips at pinned
 SHA-256s, `%LOCALAPPDATA%\Programs\doxygen-1.14.0` and `%LOCALAPPDATA%\Programs\graphviz`, no administrator), and
 `-Training` / `--training` what NNUE training needs: Rust's

@@ -16,7 +16,7 @@
     - clang, which the engine is built with: that instance's 'C++ Clang tools for Windows' component, or a standalone
       LLVM for the MSVC ABI (C:\Program Files\LLVM, or clang++ on the PATH) in its place, as tools/build.ps1 accepts;
       the component is added only when there is neither, and the report says which clang the build will use
-    - clang-format 22.1.8, the format gate's version, through uv (bootstrapped into ~\.local\bin when it is absent)
+    - clang-format 23.1.5, the format gate's version, through uv (bootstrapped into ~\.local\bin when it is absent)
     - the repo's git hooks (core.hooksPath .githooks) and the VS Code extensions .vscode/extensions.json recommends
   With -Docs: Doxygen 1.14.0 in %LOCALAPPDATA%\Programs\doxygen-1.14.0 and Graphviz in %LOCALAPPDATA%\Programs\graphviz,
   for the doc target, each from its project's zip at a pinned SHA-256. With -Training: what NNUE training with the bullet trainer
@@ -151,7 +151,7 @@ function Install-Uv {
   return (Join-Path $bin 'uv.exe')
 }
 
-# The version an executable's --version reports ("clang-format version 22.1.8 (...)"), or nothing.
+# The version an executable's --version reports ("clang-format version 23.1.5 (...)"), or nothing.
 function Get-ToolVersion([string]$exe) {
   $line = & $exe --version 2>$null | Select-Object -First 1
   if ($line -match 'version (\d+(\.\d+)+)') { return $Matches[1] }
@@ -264,9 +264,9 @@ else {
   Install-VisualStudio $add
 }
 
-# clang-format 22.1.8, the version CI's format job installs (.github/workflows/ci.yml): any first on the PATH that
+# clang-format 23.1.5, the version CI's format job installs (.github/workflows/ci.yml): any first on the PATH that
 # reports it, else the PyPI wheel as a uv tool.
-$formatVersion = '22.1.8'
+$formatVersion = '23.1.5'
 $uvToolBin = Join-Path $env:USERPROFILE '.local\bin'
 $uv = Find-Uv
 if ($uv) {

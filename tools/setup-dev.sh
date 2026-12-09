@@ -9,7 +9,7 @@
 #   - clang (clang-18, CI's compiler, and the clang++ the Makefile calls), CMake, Ninja, make and git: apt's on Linux;
 #     Xcode's command-line tools and Homebrew's cmake and ninja on macOS
 #   - bash >= 4 for the UCI suite's coproc (macOS's own is 3.2: Homebrew's, which CMakeLists.txt looks for first)
-#   - clang-format 22.1.8, the format gate's version, through uv (bootstrapped into ~/.local/bin when it is absent)
+#   - clang-format 23.1.5, the format gate's version, through uv (bootstrapped into ~/.local/bin when it is absent)
 #   - the repo's git hooks (core.hooksPath .githooks) and the VS Code extensions .vscode/extensions.json recommends
 # With --docs: Doxygen and Graphviz, for `make doc`. With --training: what NNUE training with the bullet trainer needs
 # - rustup with the stable toolchain, a check for an NVIDIA GPU and the CUDA toolkit on Linux (not installed: the
@@ -156,7 +156,7 @@ install_uv() {
     echo "$HOME/.local/bin/uv"
 }
 
-# The version an executable's --version reports ("clang-format version 22.1.8 (...)"), or nothing.
+# The version an executable's --version reports ("clang-format version 23.1.5 (...)"), or nothing.
 # sed reads every line, so a longer report never meets a closed pipe under pipefail.
 tool_version() { "$1" --version 2>/dev/null | sed -n '1s/.*version \([0-9][0-9.]*\).*/\1/p'; }
 
@@ -204,9 +204,9 @@ for b in /opt/homebrew/bin/bash /usr/local/bin/bash /bin/bash /usr/bin/bash; do
 done
 if [ -n "$bash4" ]; then ok 'bash >= 4' "$bash4 ($("$bash4" -c 'echo $BASH_VERSION'))"; else miss 'bash >= 4' 'for the UCI suite'; fi
 
-# clang-format 22.1.8, the version CI's format job installs (.github/workflows/ci.yml): any first on the PATH that
+# clang-format 23.1.5, the version CI's format job installs (.github/workflows/ci.yml): any first on the PATH that
 # reports it, else the PyPI wheel as a uv tool.
-format_version=22.1.8
+format_version=23.1.5
 first_format=$(command -v clang-format || true)
 first_version=""
 [ -n "$first_format" ] && first_version=$(tool_version "$first_format")
