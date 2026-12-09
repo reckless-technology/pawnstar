@@ -38,7 +38,7 @@ building, testing, debugging and formatting need - clang, CMake and Ninja (Visua
 added behind a UAC prompt, and its clang component unless a standalone LLVM for the MSVC ABI is there to build with
 instead - the report says which clang the build will use; apt's `clang-18` on Linux; Xcode's clang and Homebrew's
 CMake and Ninja on macOS), a bash >= 4 for the UCI suite (Git Bash on Windows, Homebrew's on macOS) and clang-format
-22.1.8 through uv - plus the git hooks, checking each first, so they are safe to run again; `-Check` / `--check` only
+23.1.5 through uv - plus the git hooks, checking each first, so they are safe to run again; `-Check` / `--check` only
 reports. `-Docs` / `--docs` adds Doxygen and Graphviz (on Windows into the user's profile from their zips at pinned
 SHA-256s, `%LOCALAPPDATA%\Programs\doxygen-1.14.0` and `%LOCALAPPDATA%\Programs\graphviz`, no administrator), and
 `-Training` / `--training` what NNUE training needs: Rust's
@@ -183,8 +183,8 @@ its latest result on `main`). Every job runs on a GitHub-hosted runner, on an im
 - **build + test (make wrapper)** — the Linux gate: `make WERROR=1 CXX=clang++-18 check` drives the CMake
   build through the wrapper and runs all twenty-one suites via `ctest`, behind a fail-fast AVX2/BMI2 runner check.
   (Exercising the wrapper also covers the plain CMake path; the Windows artifact job runs CMake directly.)
-- **clang-format** — the whole tree must be clang-format-clean, checked with **clang-format 22.1.8** (the
-  PyPI wheel in a venv of the job's own; apt has no `clang-format-22`). This is independent of the
+- **clang-format** — the whole tree must be clang-format-clean, checked with **clang-format 23.1.5** (the
+  PyPI wheel in a venv of the job's own; apt has no `clang-format-23`). This is independent of the
   compiler, which stays clang-18 — a clang-format of a different major restyles code that is already
   correct, so the two are pinned separately and deliberately.
 - **coverage (src/ lines >= gate)** — `make WERROR=1 CXX=clang++-18 coverage`: every suite on a build
